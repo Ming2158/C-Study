@@ -2,38 +2,24 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "build debug",
-            "type": "shell",
-            "command": "gcc",
-            "args": [
-                "-g",
-                "-Og",
-                "main.c",
-                "-o",
-                "main.exe"
-            ],
-            "group": {
-                "kind": "build",
-                "isDefault": false
-            },
-            "problemMatcher": [
-                "$gcc"
-            ],
-            "detail": "Compile main.c with debug symbols"
-        },
-        {
-            "type": "cppbuild",
-            "label": "C/C++: gcc.exe 生成活动文件",
+            "type": "process",
+            "label": "Build active C file",
             "command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
             "args": [
                 "-fdiagnostics-color=always",
+                "-finput-charset=UTF-8",
+                "-fexec-charset=UTF-8",
                 "-g",
+                "-Og",
                 "${file}",
                 "-o",
                 "${fileDirname}\\${fileBasenameNoExtension}.exe"
             ],
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${fileDirname}",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:Path}"
+                }
             },
             "problemMatcher": [
                 "$gcc"

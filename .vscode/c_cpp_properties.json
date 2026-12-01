@@ -7,7 +7,7 @@
                 "${workspaceFolder}/**"
             ],
             "defines": [],
-            "compilerPath": "gcc",
+            "compilerPath": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
             "cStandard": "c17",
             "intelliSenseMode": "gcc-x64",
             "browse": {

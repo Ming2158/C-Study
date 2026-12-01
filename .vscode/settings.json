@@ -1,0 +1,29 @@
+{
+    "files.autoGuessEncoding": true,
+    "files.encoding": "utf8",
+    "C_Cpp.errorSquiggles": "enabled",
+    "github.copilot.chat.cli.legacyProvider.enabled": false,
+    "github.copilot.enable": {
+        "*": true,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false
+    },
+    "code-runner.runInTerminal": true,
+    "code-runner.saveFileBeforeRun": true,
+    "code-runner.executorMap": {
+        "c": "$env:Path = 'C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;' + $env:Path; Set-Location $dir; chcp 65001 | Out-Null; $exe = Join-Path $dir (\"$fileNameWithoutExt\" + '.exe'); & 'C:\\msys64\\ucrt64\\bin\\gcc.exe' -finput-charset=UTF-8 -fexec-charset=UTF-8 \"$fileName\" -o $exe; if ($LASTEXITCODE -eq 0) { & $exe }"
+    },
+    "terminal.integrated.defaultProfile.windows": "PowerShell (UTF-8)",
+    "terminal.integrated.profiles.windows": {
+        "PowerShell (UTF-8)": {
+            "source": "PowerShell",
+            "args": [
+                "-NoLogo",
+                "-NoExit",
+                "-Command",
+                "[Console]::InputEncoding = [System.Text.UTF8Encoding]::new(); [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); chcp 65001 > $null"
+            ]
+        }
+    }
+}
